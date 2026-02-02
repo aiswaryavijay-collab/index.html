@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I Love You Forever ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Main Heart */
+.heart {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  background: #ff2e63;
+  transform: rotate(-45deg);
+  animation: heartbeat 1.8s infinite ease-in-out;
+  box-shadow: 0 0 40px rgba(255, 46, 99, 0.8);
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  background: #ff2e63;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -70px;
+  left: 0;
+}
+
+.heart::after {
+  left: 70px;
+  top: 0;
+}
+
+@keyframes heartbeat {
+  0%   { transform: rotate(-45deg) scale(1); }
+  25%  { transform: rotate(-45deg) scale(1.1); }
+  50%  { transform: rotate(-45deg) scale(1); }
+  75%  { transform: rotate(-45deg) scale(1.15); }
+  100% { transform: rotate(-45deg) scale(1); }
+}
+
+/* Floating Hearts */
+.floating-heart {
+  position: absolute;
+  bottom: -20px;
+  color: rgba(255,255,255,0.8);
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-110vh) scale(1.8); opacity: 0; }
+}
+
+/* Text */
+h1 {
+  margin-top: 40px;
+  color: #fff;
+  font-size: 3em;
+  text-shadow: 0 0 10px rgba(255,255,255,0.6);
+}
+
+p {
+  color: #fff;
+  font-size: 1.3em;
+  text-align: center;
+  max-width: 90%;
+  text-shadow: 0 0 6px rgba(0,0,0,0.2);
+}
+
+/* Hide iframe visually */
+iframe {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart"></div>
+
+<h1>I Love You Forever ❤️</h1>
+<p>Every heartbeat, every breath, every tomorrow… it’s you.</p>
+
+<!-- Floating hearts -->
+<script>
+for (let i = 0; i < 25; i++) {
+  let heart = document.createElement("div");
+  heart.className = "floating-heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+  heart.style.fontSize = (14 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+}
+</script>
+
+<!-- Tere Bina song -->
+<iframe
+  src="https://www.youtube.com/embed/9-AKLAfpjrI?autoplay=1&loop=1&playlist=9-AKLAfpjrI"
+  allow="autoplay">
+</iframe>
+
+</body>
+</html>
